@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Midnight Scholar design tokens ─────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --color-bg-0: #0B0F1A;
+  --color-bg-1: #111827;
+  --color-bg-2: #1A2235;
+  --color-bg-3: #243049;
+
+  /* Borders */
+  --color-border: #2A3A5C;
+
+  /* Gold accent */
+  --color-gold:      #D4A843;
+  --color-gold-dim:  #9A7730;
+  --color-gold-glow: rgba(212, 168, 67, 0.15);
+
+  /* Attempt accents */
+  --color-blue-accent:   #7C9ED9;
+  --color-purple-accent: #A78BFA;
+
+  /* Text */
+  --color-text:       #E8ECF5;
+  --color-text-muted: #8A9BBE;
+  --color-text-dim:   #4A5A7A;
+
+  /* Semantic */
+  --color-danger:  #EF4444;
+  --color-success: #22C55E;
+}
+
+/* ─── Base resets ────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg-0);
+  color: var(--color-text);
+  font-family: 'Crimson Pro', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Page background treatment ─────────────────────────────────────────── */
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%,   rgba(59, 130, 246, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 100%,  rgba(212, 168, 67, 0.05) 0%, transparent 70%),
+    var(--color-bg-0);
+  pointer-events: none;
+}
+
+/* ─── Gold gradient top-edge line (reusable) ─────────────────────────────── */
+.gold-edge::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-dim), transparent);
+}
+
+/* ─── Shimmer animation (loading state) ─────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-2) 25%,
+    var(--color-bg-3) 50%,
+    var(--color-bg-2) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* ─── Scrollbar (subtle, dark) ───────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-1); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }

@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "command": "npx",
+      "args": ["-y", "@supabase/mcp-server-supabase@latest", "--access-token", "${SUPABASE_ACCESS_TOKEN}"],
+      "comment": "[REQUIRES: SUPABASE_ACCESS_TOKEN env var]"
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      },
+      "comment": "[REQUIRES: GITHUB_PERSONAL_ACCESS_TOKEN env var]"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"]
+    },
+    "firecrawl": {
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp"],
+      "env": {
+        "FIRECRAWL_API_KEY": "${FIRECRAWL_API_KEY}"
+      },
+      "comment": "[REQUIRES: FIRECRAWL_API_KEY env var]"
+    },
+    "sentry": {
+      "command": "uvx",
+      "args": ["mcp-server-sentry", "--auth-token", "${SENTRY_AUTH_TOKEN}"],
+      "comment": "[REQUIRES: SENTRY_AUTH_TOKEN env var, and `uv` installed via `pip install uv`]"
+    },
+    "gemini": {
+      "command": "npx",
+      "args": ["-y", "@google/generative-ai-mcp@latest"],
+      "env": {
+        "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+      },
+      "comment": "[REQUIRES: GEMINI_API_KEY env var — powers the multi-model consultation panel]"
+    }
+  }
+}

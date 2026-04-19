@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /Users/seanpiper/trivia-whisperer && npm run lint 2>&1 | head -30"
+          }
+        ]
+      }
+    ]
+  }
+}
